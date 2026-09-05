@@ -1,5 +1,7 @@
 # Clasificación de enfermedades cardíacas con GaussianNB
 
+[Leer el Jupyter Book](https://nataly-cardenas.github.io/clasificacion-cardiaca-bayes/) · [Abrir el notebook](proyecto.ipynb)
+
 Proyecto de clasificación binaria sobre los 303 pacientes del subconjunto Cleveland de Heart Disease UCI. El notebook integra preprocesamiento y GaussianNB mediante un Pipeline de scikit-learn.
 
 ## Contenido
