@@ -1,0 +1,23 @@
+# Entornos y dependencias locales
+.book-env/
+.book-tools/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+
+# Archivos generados y copias locales
+_build/
+.jupyter_cache/
+.ipynb_checkpoints/
+tmp/
+proyecto_respaldo*.ipynb
+.DS_Store
+Thumbs.db
+
+# Solo se versiona el subconjunto utilizado y su documentación.
+heart+disease/*
+!heart+disease/processed.cleveland.data
+!heart+disease/heart-disease.names
+!heart+disease/WARNING
