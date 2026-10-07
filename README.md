@@ -1,53 +1,79 @@
-# Clasificación de enfermedades cardíacas con GaussianNB
+# Clasificación de enfermedad cardíaca con Naive Bayes Gaussiano
 
-[Leer el Jupyter Book](https://nataly-cardenas.github.io/clasificacion-cardiaca-bayes/) · [Abrir el notebook](proyecto.ipynb)
+Proyecto de clasificación binaria que predice la presencia o ausencia de
+enfermedad cardíaca a partir de 13 indicadores clínicos, usando un Pipeline de
+scikit-learn con `GaussianNB`. Incluye preprocesamiento, validación cruzada,
+evaluación en datos de prueba y un análisis de cómo cada variable aporta
+evidencia al modelo.
 
-Proyecto de clasificación binaria sobre los 303 pacientes del subconjunto Cleveland de Heart Disease UCI. El notebook integra preprocesamiento y GaussianNB mediante un Pipeline de scikit-learn.
-
-## Contenido
-
-El libro presenta las cinco secciones del notebook:
-
-1. Carga y análisis exploratorio del dataset.
-2. Preprocesamiento y codificación.
-3. Definición del Pipeline con GaussianNB.
-4. Evaluación de resultados y visualizaciones.
-5. Reflexión crítica y conclusiones.
-
-`proyecto.ipynb` es la fuente del libro y conserva las salidas de las celdas y los gráficos. La construcción del sitio utiliza esas salidas guardadas, sin volver a entrenar el modelo.
-
-## Construcción del Jupyter Book
-
-En un entorno Python 3.12 con Node.js 24 disponible:
-
-```bash
-python -m pip install -r requirements-book.txt
-jupyter book build --html
-```
-
-El sitio se genera en `_build/html`. Para consultar una vista previa local:
-
-```bash
-jupyter book start
-```
-
-## Publicación en GitHub Pages
-
-El flujo `.github/workflows/book.yml` construye y publica el libro después de cada cambio en la rama `main`. En la configuración del repositorio, GitHub Pages debe tener seleccionada la fuente **GitHub Actions**. El flujo calcula la ruta base del sitio a partir de esa configuración.
-
-## Ejecución del análisis
-
-```bash
-python -m pip install -r requirements.txt jupyterlab
-jupyter lab proyecto.ipynb
-```
-
-La ejecución se realiza desde la raíz del repositorio, conservando la carpeta `heart+disease`. Después de modificar el análisis, se ejecutan las celdas en orden y se guarda el notebook con sus resultados antes de reconstruir el libro.
+ **Ver el proyecto publicado:** https://nataly-cardenas.github.io/heart-disease-gaussianNB/
 
 ## Datos
 
-Fuente: [Heart Disease, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/45/heart+disease).
+- **Fuente:** [Heart Disease, UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/45/heart+disease)
+- **Subconjunto:** Cleveland, con 303 pacientes y 13 predictores.
+- **Variable objetivo:** `target` (0 = ausencia, 1 = presencia), construida a
+  partir del diagnóstico original `num` (valores 1 a 4 agrupados como presencia).
 
-Se incluyen únicamente `processed.cleveland.data`, la descripción original `heart-disease.names` y el aviso `WARNING`. El archivo procesado contiene 303 registros y 14 columnas, incluido el diagnóstico. El responsable del conjunto Cleveland identificado en su documentación es Robert Detrano.
+## Metodología
 
-El análisis es académico. Sus resultados no establecen validez clínica ni sustituyen el juicio profesional.
+1. **Análisis exploratorio:** tipos de datos, valores faltantes, duplicados,
+   estadísticos descriptivos y distribución del diagnóstico.
+2. **Preprocesamiento:** imputación (mediana en numéricas, moda en categóricas)
+   y codificación one-hot de variables categóricas, integrados en un
+   `ColumnTransformer`.
+3. **Modelo:** Pipeline con `GaussianNB`. Las transformaciones se ajustan solo
+   con datos de entrenamiento, para evitar fuga de información.
+4. **Validación:** división estratificada 80/20 y validación cruzada
+   estratificada de 5 particiones sobre entrenamiento.
+5. **Evaluación:** matriz de confusión, accuracy, precision, recall, F1,
+   curva ROC y AUC.
+6. **Interpretación:** descomposición de las log-odds por variable y análisis
+   de las densidades gaussianas aprendidas.
+
+## Resultados (muestra de prueba, 61 pacientes)
+
+| Métrica | Valor |
+|---|---|
+| Accuracy | 0.738 |
+| Precision | 0.658 |
+| Recall | 0.893 |
+| F1-score | 0.758 |
+| AUC | 0.847 |
+
+La validación cruzada sobre entrenamiento dio una accuracy media de 0.740
+(desviación estándar 0.036). El modelo detectó 25 de 28 pacientes con
+enfermedad, con 3 falsos negativos y 13 falsos positivos.
+
+## Limitaciones
+
+- El modelo supone independencia condicional entre variables y distribuciones
+  gaussianas, que no se cumplen del todo en indicadores categóricos.
+- La muestra es pequeña y de un solo centro, por lo que no se puede afirmar
+  que el rendimiento se mantenga en otras poblaciones.
+- Es un ejercicio académico y **no es una herramienta de diagnóstico clínico**.
+
+## Estructura del repositorio
+
+```
+├── proyecto.ipynb        # Notebook principal con todo el análisis
+├── heart+disease/        # Datos originales de UCI
+└── README.md
+```
+
+## Cómo ejecutarlo
+
+1. Clona el repositorio:
+```bash
+   git clone https://github.com/Nataly-Cardenas/heart-disease-gaussian-naive-bayes.git
+   cd heart-disease-gaussian-naive-bayes
+```
+2. Instala las dependencias (versiones usadas en el proyecto):
+```bash
+   pip install numpy==2.0.2 pandas==2.3.3 scikit-learn==1.6.1 matplotlib==3.9.4 jupyter
+```
+3. Abre `proyecto.ipynb` y ejecuta todas las celdas.
+
+## Autora
+
+Nátaly Cárdenas Izáquita
