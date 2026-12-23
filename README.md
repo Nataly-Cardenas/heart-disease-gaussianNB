@@ -1,5 +1,7 @@
 # Clasificación de enfermedad cardíaca con Naive Bayes Gaussiano
 
+**Español** · [English](README.en.md)
+
 <p align="center">
   <a href="https://nataly-cardenas.github.io/heart-disease-gaussianNB/"><img src="https://raw.githubusercontent.com/Nataly-Cardenas/Nataly-Cardenas/main/assets/proyectos/heart-disease.svg" width="100%" alt="Enfermedad cardíaca con Naive Bayes Gaussiano"/></a>
 </p>
