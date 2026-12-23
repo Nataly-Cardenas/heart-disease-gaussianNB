@@ -25,8 +25,7 @@ and an analysis of how much evidence each variable contributes to the model.
 
 *The notebook and the published book are in Spanish.*
 
-> [!IMPORTANT]
-> This is an academic exercise and **not a clinical diagnostic tool**.
+> **Important:** This is an academic exercise and **not a clinical diagnostic tool**.
 
 ## Results
 
@@ -126,8 +125,7 @@ scikit-learn y `GaussianNB`. Incluye preprocesamiento, validación cruzada,
 evaluación en datos de prueba y un análisis de cuánta evidencia aporta cada
 variable al modelo.
 
-> [!IMPORTANT]
-> Es un ejercicio académico y **no es una herramienta de diagnóstico clínico**.
+> **Importante:** Es un ejercicio académico y **no es una herramienta de diagnóstico clínico**.
 
 ## Resultados
 
