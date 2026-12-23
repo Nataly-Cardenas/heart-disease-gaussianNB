@@ -65,8 +65,8 @@ enfermedad, con 3 falsos negativos y 13 falsos positivos.
 
 1. Clona el repositorio:
 ```bash
-   git clone https://github.com/Nataly-Cardenas/heart-disease-gaussian-naive-bayes.git
-   cd heart-disease-gaussian-naive-bayes
+   git clone https://github.com/Nataly-Cardenas/heart-disease-gaussianNB.git
+   cd heart-disease-gaussianNB
 ```
 2. Instala las dependencias (versiones usadas en el proyecto):
 ```bash

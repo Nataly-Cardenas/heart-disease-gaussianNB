@@ -1,7 +1,7 @@
 version: 1
 project:
   id: clasificacion-cardiaca-bayes
-  github: Nataly-Cardenas/clasificacion-cardiaca-bayes
+  github: Nataly-Cardenas/heart-disease-gaussianNB
   title: Clasificación de enfermedades cardíacas con GaussianNB
   description: Clasificación bayesiana del conjunto Cleveland de UCI, con preprocesamiento, evaluación y análisis probabilístico.
   toc:
